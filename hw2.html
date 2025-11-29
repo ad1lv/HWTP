@@ -1,0 +1,441 @@
+ <!DOCTYPE html>
+<!--
+   Name: Adamary (Ada) Alvarado
+   Assignment: MIS3371 - Homework 2
+   Date: October 2025
+   Version: 2.0
+   Description: Homework 2 - Patient Registration Form 
+   
+-->
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>HW2 - Patient Registration | Houston Care Medical</title>
+
+   <!-- simple format -->
+   <link rel="stylesheet" href="hw2.css">
+
+   <!-- External JS  -->
+   <script src="hw2.js" defer></script>
+
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+   <header>
+       <table width="100%">
+           <tr>
+               <!-- Clinic icon/logo -->
+               <td valign="top" align="left" width="15%">
+                   <div class="image">
+                       <img src="cliniclogo.png" alt="Houston Medical Logo" width="190px" id="logo"/>              
+                   </div>
+               </td>
+               <!-- Center: Clinic Name -->
+               <td align="center">
+                   <h2>Houston Care Medical</h2>
+               </td>
+               <!-- Today's Date -->
+               <td valign="bottom" align="right" width="35%">
+                   <p>Today's Date: <span id="today"></span></p>
+               </td>
+           </tr>
+       </table>
+   </header>
+   <hr>
+
+   <!--  (homework2.html).  -->
+   <!-- Patient Registration Form - HW2 additions inlined as comments and attributes -->
+   <form id="regForm" action="ThankYou.html" method="GET" novalidate>
+       <!-- Account Info Section -->
+       <div class="form-section">
+           <h3> Patient Information </h3>
+           <table>
+               <tr>
+                   <td class="td1"><label for="fname">First Name:</label></td>
+                   <td>
+                     <input
+                       type="text"
+                       name="fname"
+                       id="fname"
+                       maxlength="30"
+                       required
+                       pattern="^[A-Za-z'-]{1,30}$"
+                       title="1-30 characters. Letters, apostrophes, and dashes only."
+                       placeholder="Ada">
+                   </td>
+               </tr>
+
+               <tr>
+                   <td class="td1"><label for="mini">Middle Initial:</label></td>
+                   <td>
+                     <input
+                       type="text"
+                       name="mini"
+                       id="mini"
+                       maxlength="1"
+                       pattern="^[A-Za-z]?$"
+                       title="Optional. Single letter only (A-Z)."
+                       placeholder="E">
+                   </td>
+               </tr>
+
+               <tr>
+                   <td class="td1"><label for="lname">Last Name:</label></td>
+                   <td>
+                     <input
+                       type="text"
+                       name="lname"
+                       id="lname"
+                       maxlength="30"
+                       required
+                       pattern="^[A-Za-z0-9'-]{1,30}$"
+                       title="1-30 characters. Letters, dashes, apostrophes; numbers allowed for ordinal like 3rd."
+                       placeholder="Alvarado">
+                   </td>
+               </tr>
+
+               <tr>
+   <td class="td1"><label>Gender:</label></td>
+   <td>
+       <div class="radio-group">
+           <label><input type="radio" name="pgender" value="male"> Male</label>
+           <label><input type="radio" name="pgender" value="female"> Female</label>
+           <label><input type="radio" name="pgender" value="other"> Other</label>
+       </div>
+   </td>
+</tr>
+
+
+               <!-- DOB: will have min/max set by hw2.js (no future birthdays; <=120 years old) -->
+               <tr>
+                   <td class="td1"><label for="dob">Date of Birth:</label></td>
+                   <td>
+                     <input
+                       type="date"
+                       name="dob"
+                       id="dob"
+                       required
+                       title="Enter birth date (MM/DD/YYYY). Must not be in the future or older than 120 years.">
+                   </td>
+               </tr>
+
+            
+            
+               <!-- SSN (obscured) / ID: required and validated -->
+               <tr>
+                   <td class="td1"><label for="ssn">SSN / ID :</label></td>
+                   <td>
+                     <input
+                       type="password"
+                       name="ssn"
+                       id="ssn"
+                       maxlength="11"
+                       required
+                       pattern="^\d{3}-\d{2}-\d{4}$"
+                       title="Enter SSN in format 123-45-6789. The input is hidden for security."
+                       placeholder="123-45-6789">
+                     <div class="field-error" id="ssnError" aria-live="polite"></div>
+                   </td>
+               </tr>
+           </table>
+       </div>
+
+
+       <!-- Contact Info Section -->
+       <div class="form-section">
+           <h3>Patient's Contact Information </h3>
+           <table>
+               <tr>
+                   <td class="td1"><label for="address">Address Line 1:</label></td>
+                   <td>
+                     <input
+                       type="text"
+                       name="address"
+                       id="address"
+                       maxlength="30"
+                       required
+                       pattern="^.{2,30}$"
+                       title="Required: 2-30 characters for street address."
+                       placeholder="343 Main St">
+                   </td>
+               </tr>
+               <tr>
+                   <td class="td1"><label for="address2">Address Line 2:</label></td>
+                   <td>
+                     <input
+                       type="text"
+                       name="address2"
+                       id="address2"
+                       maxlength="30"
+                       pattern="^.{0,30}$"
+                       title="Optional: 2-30 characters if used."
+                       placeholder="Apt 44a">
+                   </td>
+               </tr>
+               <tr>
+                   <td class="td1"><label for="city">City:</label></td>
+                   <td>
+                     <input
+                       type="text"
+                       name="city"
+                       id="city"
+                       maxlength="30"
+                       required
+                       pattern="^[A-Za-z\s'-]{2,30}$"
+                       title="City: 2-30 letters (spaces, apostrophes and dashes allowed)."
+                       placeholder="Houston">
+                   </td>
+               </tr>
+
+               <tr>
+                   <td class="td1"><label for="state">State:</label></td>
+                   <td>
+                       <select name="state" id="state" required title="Select your state (two-letter code).">
+                           <option value="" selected>-- Select State --</option>
+                           <option value="AL">AL</option>
+                           <option value="AK">AK</option>
+                           <option value="AZ">AZ</option>
+                           <option value="AR">AR</option>
+                           <option value="CA">CA</option>
+                           <option value="CO">CO</option>
+                           <option value="CT">CT</option>
+                           <option value="DE">DE</option>
+                           <option value="DC">DC</option>
+                           <option value="FL">FL</option>
+                           <option value="GA">GA</option>
+                           <option value="HI">HI</option>
+                           <option value="ID">ID</option>
+                           <option value="IL">IL</option>
+                           <option value="IN">IN</option>
+                           <option value="IA">IA</option>
+                           <option value="KS">KS</option>
+                           <option value="KY">KY</option>
+                           <option value="LA">LA</option>
+                           <option value="ME">ME</option>
+                           <option value="MD">MD</option>
+                           <option value="MA">MA</option>
+                           <option value="MI">MI</option>
+                           <option value="MN">MN</option>
+                           <option value="MS">MS</option>
+                           <option value="MO">MO</option>
+                           <option value="MT">MT</option>
+                           <option value="NE">NE</option>
+                           <option value="NV">NV</option>
+                           <option value="NH">NH</option>
+                           <option value="NJ">NJ</option>
+                           <option value="NM">NM</option>
+                           <option value="NY">NY</option>
+                           <option value="NC">NC</option>
+                           <option value="ND">ND</option>
+                           <option value="OH">OH</option>
+                           <option value="OK">OK</option>
+                           <option value="OR">OR</option>
+                           <option value="PA">PA</option>
+                           <option value="RI">RI</option>
+                           <option value="SC">SC</option>
+                           <option value="SD">SD</option>
+                           <option value="TN">TN</option>
+                           <option value="TX">TX</option>
+                           <option value="UT">UT</option>
+                           <option value="VT">VT</option>
+                           <option value="VA">VA</option>
+                           <option value="WA">WA</option>
+                           <option value="WV">WV</option>
+                           <option value="WI">WI</option>
+                           <option value="WY">WY</option>
+                           <option value="PR">PR</option>
+                       </select>
+                   </td>
+               </tr>
+
+               <tr>
+                   <td class="td1"><label for="zipcode">Zip Code:</label></td>
+                   <td>
+                     <input
+                       type="text"
+                       name="zip"
+                       id="zipcode"
+                       maxlength="10"
+                       required
+                       pattern="^\d{5}(-\d{4})?$"
+                       title="5 digits or ZIP+4 (12345 or 12345-6789). You will display truncated 5-digit zip in review."
+                       placeholder="12345 or 12345-6789">
+                     <div class="field-error" id="zipError" aria-live="polite"></div>
+                   </td>
+               </tr>
+
+               <tr>
+                   <td class="td1"><label for="phone">Phone Number:</label></td>
+                   <td>
+                     <input
+                       type="tel"
+                       name="phone"
+                       id="phone"
+                       maxlength="12"
+                       pattern="^\d{3}-\d{3}-\d{4}$"
+                       title="Phone format: 123-456-7890"
+                       placeholder="123-456-7890">
+                     <div class="field-error" id="phoneError" aria-live="polite"></div>
+                   </td>
+               </tr>
+
+               <tr>
+                   <td class="td1"><label for="email">Email Address:</label></td>
+                   <td>
+                     <input
+                       type="email"
+                       name="email"
+                       id="email"
+                       maxlength="80"
+                       required
+                       pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+                       title="Enter a valid email in the format name@domain.tld"
+                       placeholder="ada@domain.tld">
+                     <div class="field-error" id="emailError" aria-live="polite"></div>
+                   </td>
+               </tr>
+           </table>
+       </div>
+
+
+       <!-- Medical History Section (Block/Area 4) -->
+       <div class="form-section">
+           <h3>Patient's Medical History</h3>
+           <label for="history">Check all that apply:</label><br>
+           <input type="checkbox" name="history" value="chickenpox"> Chicken Pox<br>
+           <input type="checkbox" name="history" value="measles"> Measles<br>
+           <input type="checkbox" name="history" value="covid"> COVID-19<br>
+           <input type="checkbox" name="history" value="mumps"> Mumps<br>
+           <input type="checkbox" name="history" value="other"> Other: <input type="text" name="othercondition" id="othercondition" maxlength="50" placeholder="Please specify"><br>
+
+           
+           <p class="radio-title">Vaccinated?</p>
+<div class="radio-group">
+    <label><input type="radio" name="vaccinated" value="yes" required> Yes</label>
+    <label><input type="radio" name="vaccinated" value="no"> No</label>
+</div>
+
+       </div>
+
+
+       <!-- Pain Scale Slider -->
+       <div class="form-section">
+           <h3>Pain Level </h3>
+
+           <label for="range">Pain level (1-10):</label><br>
+           <input type="range" name="range" id="range" min="1" max="10" value="5">
+           <span id="painlevel">5</span>
+
+           <hr>
+
+        
+       </div>
+
+
+       <!-- Notes area (optional) -->
+       <div class="form-section">
+           <h3>Notes (optional)</h3>
+           <label for="additionalinfo">Describe symptoms / notes</label><br>
+           <textarea id="additionalinfo" name="additionalinfo" rows="4" cols="50" maxlength="500"
+                     pattern='^[^"]*$'
+                     title="Optional: Avoid using double quotes (\")."></textarea>
+       </div>
+
+
+       <!-- Account Creation Section (username + passwords) -->
+       <div class="form-section">
+           <h3>Create Account Information</h3>
+           <table>
+               <tr>
+                   <td class="td1"><label for="username">Username:</label></td>
+                   <td>
+                     <input
+                       type="text"
+                       name="username"
+                       id="username"
+                       maxlength="30"
+                       required
+                       pattern="^[A-Za-z][A-Za-z0-9_-]{4,29}$"
+                       title="5-30 characters, start with a letter, letters/numbers/_/- only. No spaces."
+                       placeholder="thejakenator">
+                     <div class="field-error" id="usernameError" aria-live="polite"></div>
+                   </td>
+               </tr>
+               <tr>
+                   <td class="td1"><label for="password">Password:</label></td>
+                   <td>
+                     <!-- Note: pattern uses lookahead — browsers support differs; JS will validate more robustly -->
+                     <input
+                       type="password"
+                       name="password"
+                       id="password"
+                       minlength="8"
+                       maxlength="30"
+                       required
+                       pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%\^&\*\(\)\-_=+\[\]{}\\\/><\.,`~])(?!.*&quot;).{8,30}"
+                       title="8-30 chars: at least 1 uppercase, 1 lowercase, 1 digit and 1 special char. Double quotes not allowed."
+                       placeholder="Enter Password">
+                     <div class="field-error" id="passwordError" aria-live="polite"></div>
+                   </td>
+               </tr>
+               <tr>
+                   <td class="td1"><label for="confirmpassword">Confirm Password:</label></td>
+                   <td>
+                     <input
+                       type="password"
+                       name="confirmpassword"
+                       id="confirmpassword"
+                       minlength="8"
+                       maxlength="30"
+                       required
+                       title="Re-enter password exactly (must match above)."
+                       placeholder="Re-enter Password">
+                     <div class="field-error" id="confirmError" aria-live="polite"></div>
+                   </td>
+               </tr>
+           </table>
+       </div>
+
+       <!-- Buttons: add Review button (HW2 requirement) -->
+       <div class="form-actions">
+         <button type="button" id="reviewBtn" title="Review your entries before final submit">Review</button>
+         <input type="submit" value="Submit Form" id="submitBtn">
+         <input type="reset" value="Clear Form" id="clearBtn">
+       </div>
+
+       <!-- Review area (HW2 requirement) - initially hidden, will be filled by hw2.js -->
+       <aside id="reviewArea" aria-live="polite" style="display:none; margin-top:16px; border:1px solid #ddd; padding:12px; border-radius:6px; background:#fff;">
+         <h3>PLEASE REVIEW THIS INFORMATION</h3>
+         <div id="reviewContent">
+           <p class="muted">Click <strong>Review</strong> to display a summary of your entries here.</p>
+         </div>
+         <div id="reviewActions" style="margin-top:10px; display:none;">
+           <button type="button" id="finalSubmit">Submit From Review</button>
+           <button type="button" id="editBtn">Edit</button>
+         </div>
+       </aside>
+
+       <!-- Footer -->
+       <footer>
+           <hr>
+           <p style="text-align:center;">&copy; 2025 Houston Care Medical | Your Health Is Our Priority. <a href="contact.html">Contact Us</a></p>
+       </footer>
+   </form>
+
+   <!-- Small inline script to show a date and keep slider initial display until hw2.js loads -->
+   <script>
+  // show today's date quickly (hw2.js will also set dynamic date limits)
+  (function(){
+    const d = new Date();
+    const todayEl = document.getElementById('today');
+    if (todayEl) todayEl.textContent = d.toLocaleDateString();
+
+    // Ensure painlevel shows default
+    const r = document.getElementById('range');
+    const p = document.getElementById('painlevel');
+    if (r && p) p.textContent = r.value;
+  })();
+</script>
+
+</body>
+</html>

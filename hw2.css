@@ -1,0 +1,180 @@
+ /*
+ Name: Adamary (Ada) Alvarado
+ Date: November 27, 2025
+ Version: 2.0
+ Description: Homework 2 – Patient Registration with Validation & Review Panel
+*/
+
+/* --- Body & Page Basics --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fce4ec;
+    margin: 0;
+    padding: 20px;
+    color: #000000;
+}
+
+/* --- Header --- */
+header {
+    background-color: #225486;
+    color: #fffbfb;
+    text-align: center;
+    padding: 15px;
+}
+
+/* --- Logo --- */
+.image img {
+    border-radius: 5px;
+}
+
+/* --- Section Headers --- */
+h2 {
+    color: #e4ecf4;
+}
+
+h3 {
+    color: #0d2e4f;
+    border-bottom: 1px solid #0d2e4f;
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+
+/* --- Labels & Inputs --- */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    width: 95%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+/* --- Slider --- */
+input[type="range"] {
+    width: 95%;
+    margin: 10px 0;
+}
+
+/* --- Buttons --- */
+input[type="submit"],
+input[type="reset"],
+button {
+    background-color: #0d2e4f;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button:hover {
+    background-color: #073057;
+}
+
+/* --- Table Alignment --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+td.td1 {
+    width: 200px;
+    text-align: left;
+    vertical-align: top;
+    padding-top: 8px;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    background-color: #0d2e4f;
+    color: #e8f1f3;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+footer a {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+
+/* --- Review Panel (aside) --- */
+aside#reviewPanel {
+    background-color: #ffffff;
+    padding: 15px;
+    border: 2px solid #0d2e4f;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: none;
+}
+
+aside h3 {
+    color: #0d2e4f;
+    margin-bottom: 10px;
+}
+
+/* --- Review Output Formatting --- */
+#reviewOutput p {
+    margin: 5px 0;
+    padding: 5px 0;
+    border-bottom: 1px dashed #ccc;
+}
+
+/* --- Error Message Styling --- */
+.error {
+    color: red;
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-top: 3px;
+}
+
+/* --- Highlight invalid fields color --- */
+input.invalid,
+select.invalid,
+textarea.invalid {
+    border: 2px solid red;
+    background-color: #ffe6e6;
+}
+
+/* --- Highlight valid fields color  --- */
+input.valid,
+select.valid,
+textarea.valid {
+    border: 2px solid green;
+    background-color: #e6ffe6;
+}
+
+/* --- hover edit --- */
+label[title]:hover {
+    text-decoration: underline dotted;
+    cursor: help;
+
+}
